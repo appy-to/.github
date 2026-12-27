@@ -10,23 +10,28 @@
 
 Appy connects campaign links to the right app experience, and helps teams measure the installs, in-app events and revenue that follow. Build with smart links, dynamic QR codes and mobile SDKs.
 
+### Appy SDK 1.1.0
+
+The native SDKs add advertising consent controls and improve first-launch measurement. See the [iOS release notes](https://github.com/appy-to/appy-ios-sdk/releases/tag/1.1.0) and [Android release notes](https://github.com/appy-to/appy-android-sdk/releases/tag/1.1.0).
+
 ### Choose your SDK
 
 | Platform | Repository | Start here | Availability |
 | --- | --- | --- | --- |
-| iOS · Swift | [appy-ios-sdk](https://github.com/appy-to/appy-ios-sdk) | [Quickstart](https://github.com/appy-to/appy-ios-sdk/blob/main/QUICKSTART.md) | 1.0.0 · Swift Package Manager |
-| Android · Kotlin / Java | [appy-android-sdk](https://github.com/appy-to/appy-android-sdk) | [Quickstart](https://github.com/appy-to/appy-android-sdk/blob/main/QUICKSTART.md) | 1.0.0 · [Maven Central](https://central.sonatype.com/artifact/to.appy/appy-sdk/1.0.0) |
-| Flutter · Dart | [appy-flutter](https://github.com/appy-to/appy-flutter) | [Quickstart](https://github.com/appy-to/appy-flutter/blob/main/QUICKSTART.md) | 1.0.0 · [pub.dev](https://pub.dev/packages/appy_sdk) |
-| React Native · Expo | [react-native-appy](https://github.com/appy-to/react-native-appy) | [Quickstart](https://github.com/appy-to/react-native-appy/blob/main/QUICKSTART.md) | 1.0.0 · [npm](https://www.npmjs.com/package/react-native-appy) |
+| iOS · Swift | [appy-ios-sdk](https://github.com/appy-to/appy-ios-sdk) | [Quickstart](https://github.com/appy-to/appy-ios-sdk/blob/main/QUICKSTART.md) | 1.1.0 · Swift Package Manager |
+| Android · Kotlin / Java | [appy-android-sdk](https://github.com/appy-to/appy-android-sdk) | [Quickstart](https://github.com/appy-to/appy-android-sdk/blob/main/QUICKSTART.md) | 1.1.0 · [Download AAR](https://github.com/appy-to/appy-android-sdk/releases/tag/1.1.0) · Maven Central syncing |
+| Flutter · Dart | [appy-flutter](https://github.com/appy-to/appy-flutter) | [Quickstart](https://github.com/appy-to/appy-flutter/blob/main/QUICKSTART.md) | [pub.dev](https://pub.dev/packages/appy_sdk) |
+| React Native · Expo | [react-native-appy](https://github.com/appy-to/react-native-appy) | [Quickstart](https://github.com/appy-to/react-native-appy/blob/main/QUICKSTART.md) | [npm](https://www.npmjs.com/package/react-native-appy) |
 
 ### Install
 
-**iOS / Swift Package Manager:** in Xcode, choose **File → Add Package Dependencies…**, enter `https://github.com/appy-to/appy-ios-sdk.git` and select **Up to Next Major Version** from `1.0.0`.
+**iOS / Swift Package Manager:** in Xcode, choose **File → Add Package Dependencies…**, enter `https://github.com/appy-to/appy-ios-sdk.git` and select **Up to Next Major Version** from `1.1.0`.
 
-**Android / Gradle:** include `google()` and `mavenCentral()` in your dependency repositories, then add to your app module:
+**Android / Gradle:** while Maven Central syncs, download the [1.1.0 AAR and SHA256SUMS](https://github.com/appy-to/appy-android-sdk/releases/tag/1.1.0), verify the checksum and copy the AAR into `app/libs`. Include `google()` in your repositories and add both dependencies to your app module.
 
 ```kotlin
-implementation("to.appy:appy-sdk:1.0.0")
+implementation(files("libs/appy-sdk-1.1.0.aar"))
+implementation("com.android.installreferrer:installreferrer:2.2")
 ```
 
 **Flutter:**
@@ -60,6 +65,6 @@ Your app keeps its own name and identifiers; Appy is the library you add to it. 
 
 ### Support and availability
 
-SDK source is MIT-licensed. Hosted SDK features require an Appy Enterprise plan. All four SDKs are available at version 1.0.0 through Swift Package Manager, Maven Central, pub.dev and npm. Follow the quickstart for your platform.
+SDK source is MIT-licensed. Hosted SDK features require an Appy Enterprise plan. Follow the quickstart for your platform.
 
 For integration questions, read the selected SDK guide, open an issue in its repository, or email [support@appy.to](mailto:support@appy.to).
